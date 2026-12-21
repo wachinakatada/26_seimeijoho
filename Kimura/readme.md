@@ -1,4 +1,4 @@
-# 生命情報科学演習2025　集団遺伝学解析
+# 生命情報科学演習2026　集団遺伝学解析
 木村　亮介　（医学研究科人体解剖学講座)
 
 ## 0)事前の準備
@@ -19,7 +19,7 @@ PuTTY(またはTera Term）およびFileZilla（またはWinSCPかCyberduck）�
 ユーザ名、passを入力。  
 
 ### 1-2)テストファイルディレクトリのコピー
-```cp -r /mnt/bioInfo/bioInfo2025_share/kimura kimura```
+```cp -r /mnt/bioInfo/bioInfo2026_share/kimura kimura```
 
 ### 1-3)ディレクトリの移動
 ```cd kimura```
