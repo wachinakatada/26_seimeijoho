@@ -1,9 +1,10 @@
 ## バクテリアのドラフトゲノム解析
-### 2025年12月27日
+### 2026年12月27日
 
 伊藤通浩（熱帯生物圏研究センター・分子生命科学研究施設）
 
-2025年12月26日作成
+2026年12月26日作成
+
 
 <img src="https://raw.githubusercontent.com/wachinakatada/25_seimeijoho/main/Ito/Figure/25ゲノムアセンブリーの流れ.png" width="1000">
 
