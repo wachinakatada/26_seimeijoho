@@ -79,7 +79,19 @@ TreesタブからNJを選びApply。
 ## 3)ADMIXTURE解析をしよう
 
 ### 3-1)VCFファイルをBEDファイルに変換
-```plink --vcf merged.vcf.gz --keep-allele-order --make-bed --out merged```
+```
+plink --vcf merged.vcf.gz --keep-allele-order --make-bed --out merged
+
+# 1. バックアップを作成し、awkで全SNPに一意のID（染色体_位置_行番号）を付与
+cp input.bim input.bim.bak
+awk '{$2=$1"_"$4"_"NR; print $0}' OFS="\t" input.bim.bak > input.bim
+
+# 2. 物理位置とアレルが完全に一致する重複SNPのIDリストを作成
+plink --bfile input --list-duplicate-vars ids-only suppress-first
+
+# 3. 出力された重複リスト（plink.dupvar）を除外して新しいファイルを作成
+plink --bfile input --exclude plink.dupvar --make-bed --out cleaned_input
+```
 
 ### 3-2)ADMIXTUREのラン
 ```admixture merged.bed 2```
