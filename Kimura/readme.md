@@ -83,18 +83,18 @@ TreesタブからNJを選びApply。
 plink --vcf merged.vcf.gz --keep-allele-order --make-bed --out merged
 
 # 1. バックアップを作成し、awkで全SNPに一意のID（染色体_位置_行番号）を付与
-cp input.bim input.bim.bak
-awk '{$2=$1"_"$4"_"NR; print $0}' OFS="\t" input.bim.bak > input.bim
+cp merged.bim merged.bim.bak
+awk '{$2=$1"_"$4"_"NR; print $0}' OFS="\t" merged.bim.bak > merged.bim
 
 # 2. 物理位置とアレルが完全に一致する重複SNPのIDリストを作成
-plink --bfile input --list-duplicate-vars ids-only suppress-first
+plink --bfile merged --list-duplicate-vars ids-only suppress-first
 
 # 3. 出力された重複リスト（plink.dupvar）を除外して新しいファイルを作成
-plink --bfile input --exclude plink.dupvar --make-bed --out cleaned_input
+plink --bfile merged --exclude plink.dupvar --make-bed --out marged_remdup
 ```
 
 ### 3-2)ADMIXTUREのラン
-```admixture merged.bed 2```
+```admixture merged_remdup.bed 2```
 
 ### 3-3)bashを使ったADMIXTUREのラン(オプションでCVエラーを計算）
 ```bash ADMIXTURE.sh```
@@ -103,7 +103,7 @@ plink --bfile input --exclude plink.dupvar --make-bed --out cleaned_input
 
 #!/usr/bin/bash  
 for K in 2 3 4 5;  
-do admixture --cv merged.bed $K | tee log${K}.out; done  
+do admixture --cv merged_remdup.bed $K | tee log${K}.out; done  
 
 #########################  
 
@@ -140,9 +140,9 @@ EIG/bin/convertf -p par.PED.EIGENSTRAT
 ```
 #par.PED.EIGENSTRAT######  
 
-genotypename:    merged.bed  
-snpname:         merged.bim  
-indivname:       merged.fam  
+genotypename:    merged_remdup.bed  
+snpname:         merged_remdup.bim  
+indivname:       merged_remdup.fam  
 outputformat:    EIGENSTRAT  
 genotypeoutname: merged.geno  
 snpoutname:      merged.snp  
