@@ -183,7 +183,6 @@ D$samples  #norm.factorsの値が変わっている
 
 ```R
 jpeg('DE.MDS.jpeg')
-#plotMDS(D, labels=grp)
 plotMDS(D, labels=grp, xlim = c(-5, 5), ylim = c(-5, 5))
 dev.off()
 ```
