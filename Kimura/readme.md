@@ -90,7 +90,7 @@ awk '{$2=$1"_"$4"_"NR; print $0}' OFS="\t" merged.bim.bak > merged.bim
 plink --bfile merged --list-duplicate-vars ids-only suppress-first
 
 # 3. 出力された重複リスト（plink.dupvar）を除外して新しいファイルを作成
-plink --bfile merged --exclude plink.dupvar --keep-allele-order --make-bed --out marged_remdup
+plink --bfile merged --exclude plink.dupvar --keep-allele-order --make-bed --out merged_remdup
 ```
 
 ### 3-2)ADMIXTUREのラン
