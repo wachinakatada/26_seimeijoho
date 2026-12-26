@@ -110,7 +110,7 @@ do admixture --cv merged_remdup.bed $K | tee log${K}.out; done
 ### 3-4）Rを起動して図を描く
 ```
 R
-tbl=read.table("merged.4.Q")
+tbl=read.table("merged_remdup.4.Q")
 png("k4.png", width = 600, height = 300)
 barplot(t(as.matrix(tbl)), col=rainbow(7), xlab="Individual #", ylab="Ancestry", border=NA)
 dev.off()
